@@ -1,0 +1,9 @@
+-- database/init.sql
+CREATE DATABASE IF NOT EXISTS contactsdb;
+USE contactsdb;
+
+CREATE TABLE IF NOT EXISTS contacts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL
+);

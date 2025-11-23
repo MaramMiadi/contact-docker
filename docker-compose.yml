@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: contacts-database
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: contactsdb
+      MYSQL_USER: contacts_user
+      MYSQL_PASSWORD: contacts_pass
+    volumes:
+      - contacts-db-data:/var/lib/mysql
+    networks:
+      - contacts-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    container_name: contacts-front
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_USER: contacts_user
+      DB_PASSWORD: contacts_pass
+      DB_NAME: contactsdb
+    ports:
+      - "3000:3000"
+    networks:
+      - contacts-network
+
+volumes:
+  contacts-db-data:
+
+networks:
+  contacts-network:
+    driver: bridge

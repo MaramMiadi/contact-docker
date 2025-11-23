@@ -1,0 +1,24 @@
+<!-- frontend/public/index.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Contacts App</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Contacts</h1>
+
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <button type="submit">Add</button>
+    </form>
+
+    <ul id="contactsList"></ul>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
